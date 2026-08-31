@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tirumalanadhuni Naga Satya Avinash | Portfolio — Data Science, Analytics & Software Engineering</title>
+  <meta name="description" content="Personal Developer Portfolio of Tirumalanadhuni Naga Satya Avinash — Computer Science Engineer specializing in Data Science, Machine Learning, Analytics, and Software Engineering." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome & Devicon for Tech Badges -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyberDark: '#070913',
+            cyberCard: 'rgba(17, 24, 43, 0.75)',
+            cyberCyan: '#06b6d4',
+            cyberBlue: '#3b82f6',
+            cyberIndigo: '#6366f1',
+            cyberPurple: '#a855f7'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-cyberDark text-slate-100 antialiased relative selection:bg-indigo-500/30 selection:text-cyan-300">
+  <!-- Interactive Particle Background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Ambient Glow Blobs -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-notification" class="toast">
+    <i class="fa-solid fa-circle-check text-cyan-400 text-lg"></i>
+    <span id="toast-message" class="text-sm font-medium text-slate-200">Message</span>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <span class="font-mono text-lg tracking-tighter">TA</span>
+        </div>
+        <div class="hidden sm:block">
+          <span class="text-base font-bold tracking-tight text-white block">Avinash</span>
+          <span class="text-xs font-mono text-cyan-400 block -mt-1">T. Naga Satya</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#about" class="nav-link hover:text-cyan-400 transition-colors py-1">About</a>
+        <a href="#skills" class="nav-link hover:text-cyan-400 transition-colors py-1">Skills</a>
+        <a href="#projects" class="nav-link hover:text-cyan-400 transition-colors py-1">Projects</a>
+        <a href="#certifications" class="nav-link hover:text-cyan-400 transition-colors py-1">Certifications</a>
+        <a href="#education" class="nav-link hover:text-cyan-400 transition-colors py-1">Education</a>
+        <a href="#cv" class="nav-link hover:text-cyan-400 transition-colors py-1">CV</a>
+        <a href="#contact" class="nav-link hover:text-cyan-400 transition-colors py-1">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="#contact" class="px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 hover:border-indigo-400 transition-all flex items-center gap-2">
+          <i class="fa-regular fa-paper-plane text-xs"></i>
+          <span>Let's Talk</span>
+        </a>
+        <a href="cv.html" target="_blank" title="View Full Curriculum Vitae" class="px-4 py-2 text-xs font-semibold rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-file-lines text-xs"></i>
+          <span>View CV</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-400 hover:text-white focus:outline-none" aria-label="Open Menu">
+        <i class="fa-solid fa-bars-staggered text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 border-b border-slate-800 px-6 py-5 space-y-4">
+      <a href="#about" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-cyan-400">About</a>
+      <a href="#skills" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-cyan-400">Skills</a>
+      <a href="#projects" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-cyan-400">Projects</a>
+      <a href="#certifications" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-cyan-400">Certifications</a>
+      <a href="#education" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-cyan-400">Education</a>
+      <a href="#cv" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-cyan-400">Curriculum Vitae</a>
+      <a href="#contact" class="mobile-nav-link block text-sm font-medium text-slate-300 hover:text-cyan-400">Contact</a>
+      <div class="pt-3 border-t border-slate-800 flex flex-col gap-2">
+        <a href="cv.html" target="_blank" class="w-full py-2.5 text-xs font-semibold rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-center flex items-center justify-center gap-2">
+          <i class="fa-solid fa-file-lines"></i> View CV / Resume
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-20">
+    <!-- ==========================================================================
+         HERO SECTION
+         ========================================================================== -->
+    <section id="hero" class="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 relative">
+      <div class="max-w-5xl mx-auto text-center space-y-8">
+        
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 text-xs font-medium text-slate-300 shadow-inner">
+          <span class="pulse-dot"></span>
+          <span>Open to Software & Data Science Opportunities</span>
+        </div>
+
+        <!-- Main Heading -->
+        <div class="space-y-4">
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
+            Hi, I'm <span class="gradient-text">Tirumalanadhuni</span><br class="hidden sm:inline" />
+            <span class="text-white">Naga Satya Avinash</span>
+          </h1>
+        </div>
+
+        <!-- Narrative Description -->
+        <p class="max-w-3xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed">
+          Computer Science & Engineering undergraduate at <strong class="text-white">Lovely Professional University</strong>.
+          I specialize in <strong class="text-cyan-300">Data Science, Machine Learning, Data Analytics & Visualization, and Software Engineering</strong>, developing data-driven algorithms, ETL pipelines, and high-impact analytics dashboards.
+        </p>
+
+        <!-- Key Contact & Social Meta Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 text-xs text-slate-300 font-mono">
+            <i class="fa-solid fa-location-dot text-rose-400"></i>
+            <span>Hyderabad, Telangana, India</span>
+          </div>
+          <button onclick="copyToClipboard('avinashtirumalanadhuni@gmail.com', 'Email copied!')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 text-xs text-slate-300 hover:text-cyan-300 transition-all font-mono">
+            <i class="fa-regular fa-envelope text-cyan-400"></i>
+            <span>avinashtirumalanadhuni@gmail.com</span>
+            <i class="fa-regular fa-copy text-[10px] text-slate-500 ml-1"></i>
+          </button>
+          <button onclick="copyToClipboard('+917842368585', 'Phone copied!')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-indigo-500/50 text-xs text-slate-300 hover:text-indigo-300 transition-all font-mono">
+            <i class="fa-solid fa-phone text-indigo-400"></i>
+            <span>+91 7842368585</span>
+            <i class="fa-regular fa-copy text-[10px] text-slate-500 ml-1"></i>
+          </button>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <a href="#projects" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/50 hover:scale-[1.02] transition-all flex items-center gap-2">
+            <span>Explore Projects</span>
+            <i class="fa-solid fa-arrow-down text-xs"></i>
+          </a>
+          <a href="cv.html" target="_blank" class="px-6 py-3.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-semibold text-sm transition-all flex items-center gap-2 shadow-lg shadow-cyan-500/10">
+            <i class="fa-solid fa-file-lines text-cyan-400"></i>
+            <span>View CV</span>
+          </a>
+          <a href="https://www.linkedin.com/in/avinash-tirumalanadhuni-2a2551379" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-cyan-500/50 font-semibold text-sm transition-all flex items-center gap-2">
+            <i class="fa-brands fa-linkedin text-cyan-400"></i>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/avinashtirumalanadhuni" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-indigo-500/50 font-semibold text-sm transition-all flex items-center gap-2">
+            <i class="fa-brands fa-github text-indigo-400"></i>
+            <span>GitHub</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         STATS HIGHLIGHTS BANNER
+         ========================================================================== -->
+    <section id="stats-section" class="py-12 px-4 sm:px-6 lg:px-8 border-y border-slate-800/80 bg-slate-950/60 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/30 transition-all">
+          <div class="text-3xl sm:text-4xl font-extrabold text-cyan-400 font-mono flex items-center justify-center">
+            <span class="stat-counter" data-target="253">0</span><span>+</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 font-medium">Historical Finals Analyzed</p>
+          <span class="text-[11px] text-slate-500">Wimbledon Command Center</span>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/30 transition-all">
+          <div class="text-3xl sm:text-4xl font-extrabold text-indigo-400 font-mono flex items-center justify-center">
+            <span class="stat-counter" data-target="4">0</span><span>+</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 font-medium">Sensors Fused on I²C Bus</p>
+          <span class="text-[11px] text-slate-500">SCD40, DHT11, BH1750, RTC</span>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-purple-500/30 transition-all">
+          <div class="text-3xl sm:text-4xl font-extrabold text-purple-400 font-mono flex items-center justify-center">
+            <span class="stat-counter" data-target="3">0</span><span>-Tier</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 font-medium">Edge Risk Classification</p>
+          <span class="text-[11px] text-slate-500">Dynamic Humidity-Adjusted Logic</span>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/30 transition-all">
+          <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono flex items-center justify-center">
+            <span class="stat-counter" data-target="4">0</span><span>+</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 font-medium">Industry Certifications</p>
+          <span class="text-[11px] text-slate-500">IBM, Codecademy, upGrad</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ABOUT SECTION
+         ========================================================================== -->
+    <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Visual Box -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-2xl p-1 bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 shadow-2xl">
+            <div class="bg-slate-950 rounded-2xl p-6 sm:p-8 space-y-6">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
+                    <i class="fa-solid fa-code text-xl"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-white text-base">Avinash T.</h3>
+                    <p class="text-xs text-cyan-400 font-mono">B.Tech CSE @ LPU</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 text-[11px] font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  Active
+                </span>
+              </div>
+
+              <div class="space-y-3 font-mono text-xs text-slate-300">
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
+                  <span class="text-slate-400">Focus Area:</span>
+                  <span class="text-cyan-300">Data Science, ML & Analytics</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
+                  <span class="text-slate-400">Institution:</span>
+                  <span class="text-indigo-300">Lovely Professional University</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
+                  <span class="text-slate-400">Location:</span>
+                  <span class="text-slate-200">Hyderabad, Telangana</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
+                  <span class="text-slate-400">Key Strengths:</span>
+                  <span class="text-emerald-300">ML, Algorithms & Data Engineering</span>
+                </div>
+              </div>
+
+              <!-- Quick Terminal Preview -->
+              <div class="p-3.5 rounded-lg bg-[#050811] border border-slate-800/90 font-mono text-[11px] text-slate-300 space-y-1">
+                <p class="text-emerald-400">$ avinash.getInfo()</p>
+                <p class="text-slate-400">&gt; Status: Ready for Software & Data Roles</p>
+                <p class="text-cyan-400">&gt; Stack: Python, SQL, Tableau, C, Machine Learning, ETL</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Content Narrative -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-wider">
+            <span class="w-8 h-px bg-cyan-400"></span>
+            About My Work
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            Building with <span class="gradient-text">Algorithmic Precision</span> & <span class="gradient-text-cyan">Intelligent Data</span>
+          </h2>
+          <p class="text-slate-300 leading-relaxed">
+            I am a Computer Science & Engineering undergraduate at Lovely Professional University passionate about turning raw data and complex problem statements into robust software architectures, actionable business intelligence, and intelligent systems.
+          </p>
+          <p class="text-slate-300 leading-relaxed">
+            From synthesizing 150 years of sports history into interactive Tableau Command Centers to designing edge risk classification algorithms with dynamic threshold logic, I thrive in environments where data engineering, statistical analysis, and software development converge.
+          </p>
+
+          <!-- Core Value Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-xl glass-panel">
+              <div class="flex items-center gap-3 mb-2">
+                <i class="fa-solid fa-brain text-cyan-400"></i>
+                <h4 class="font-semibold text-white text-sm">Data Science & Machine Learning</h4>
+              </div>
+              <p class="text-xs text-slate-400">Supervised/Unsupervised ML modeling, predictive analytics, feature engineering, and statistical data science.</p>
+            </div>
+
+            <div class="p-4 rounded-xl glass-panel">
+              <div class="flex items-center gap-3 mb-2">
+                <i class="fa-solid fa-chart-pie text-indigo-400"></i>
+                <h4 class="font-semibold text-white text-sm">Analytics & Visualization</h4>
+              </div>
+              <p class="text-xs text-slate-400">Tableau dashboards, data cleaning/ETL pipelines, cross-filtering, and executive KPI intelligence.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         TECHNICAL SKILLS MATRIX
+         ========================================================================== -->
+    <section id="skills" class="py-24 px-4 sm:px-6 lg:px-8 bg-slate-950/40 relative">
+      <div class="max-w-7xl mx-auto space-y-16">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4">
+          <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-wider">
+            <span class="w-8 h-px bg-cyan-400"></span>
+            Technical Expertise
+            <span class="w-8 h-px bg-cyan-400"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+            Skills & Technology Stack
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Comprehensive toolkit spanning programming languages, data engineering platforms, and core analytical competencies.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Card 1: Programming Languages -->
+          <div class="glass-panel rounded-2xl p-6 space-y-5">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+              <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                <i class="fa-solid fa-code text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Programming Languages</h3>
+                <p class="text-xs text-slate-400">Core Software & Algorithms</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="devicon-python-plain text-yellow-400 text-sm"></i> Python
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="devicon-c-plain text-blue-400 text-sm"></i> C
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-database text-cyan-400 text-sm"></i> SQL
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="devicon-javascript-plain text-yellow-300 text-sm"></i> JavaScript
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="devicon-html5-plain text-orange-400 text-sm"></i> HTML5
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="devicon-css3-plain text-blue-400 text-sm"></i> CSS3
+              </span>
+            </div>
+          </div>
+
+          <!-- Card 2: Tools & Platforms -->
+          <div class="glass-panel rounded-2xl p-6 space-y-5">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+              <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                <i class="fa-solid fa-server text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Tools & Platforms</h3>
+                <p class="text-xs text-slate-400">Analytics, ETL & Databases</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-chart-column text-indigo-400 text-sm"></i> Tableau
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="devicon-mongodb-plain text-emerald-400 text-sm"></i> MongoDB
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-diagram-project text-purple-400 text-sm"></i> Informatica IDQ
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="devicon-microsoftsqlserver-plain text-rose-400 text-sm"></i> MS SQL Server
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-up text-cyan-400 text-sm"></i> Blynk
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-microchip text-yellow-400 text-sm"></i> Proteus Suite
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="devicon-git-plain text-orange-500 text-sm"></i> Git & GitHub
+              </span>
+            </div>
+          </div>
+
+          <!-- Card 3: Core Competencies & Soft Skills -->
+          <div class="glass-panel rounded-2xl p-6 space-y-5 md:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+              <div class="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                <i class="fa-solid fa-brain text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Domain Competencies</h3>
+                <p class="text-xs text-slate-400">Engineering & Collaboration</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-chart-line text-cyan-400 text-sm"></i> Data Analytics & ML
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-calculator text-indigo-400 text-sm"></i> Trend Analysis & Logic
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-filter text-purple-400 text-sm"></i> ETL & Data Cleaning
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-lightbulb text-amber-400 text-sm"></i> Problem-Solving
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-users text-emerald-400 text-sm"></i> Team Collaboration
+              </span>
+              <span class="skill-chip px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-blue-400 text-sm"></i> Research & Quality
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         FEATURED PROJECTS SHOWCASE
+         ========================================================================== -->
+    <section id="projects" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="space-y-12">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-wider">
+              <span class="w-8 h-px bg-cyan-400"></span>
+              Featured Work
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+              Signature Engineering Projects
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+              Deep-dive case studies showcasing smart hardware innovations and big data visualization engines.
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex items-center gap-2 p-1.5 bg-slate-900/80 rounded-xl border border-slate-800 self-start md:self-auto">
+            <button data-filter="all" class="filter-btn active px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white transition-all">
+              All Projects
+            </button>
+            <button data-filter="iot" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800/60 text-slate-300 hover:text-white transition-all">
+              Smart Systems
+            </button>
+            <button data-filter="analytics" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800/60 text-slate-300 hover:text-white transition-all">
+              Data & Analytics
+            </button>
+          </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
+          <!-- PROJECT 1: Pathogen Detection -->
+          <div class="project-card glass-panel rounded-2xl overflow-hidden flex flex-col justify-between" data-category="iot">
+            <div class="p-6 sm:p-8 space-y-6">
+              
+              <!-- Card Header -->
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                  Smart Systems & Edge Logic
+                </span>
+                <span class="text-xs font-mono text-slate-400">Aug 2026</span>
+              </div>
+
+              <!-- Title & Synopsis -->
+              <div>
+                <h3 class="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                  Pathogen Detection & Correction System
+                </h3>
+                <p class="text-xs text-cyan-300 font-mono mt-1">
+                  Team project — ECE-279 Project Synopsis, Dept. of Data Science & ML, LPU
+                </p>
+                <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+                  Engineered a battery-operated ESP8266 NodeMCU device integrating SCD40 (CO₂), DHT11, BH1750, and PCF8563 RTC on a synchronized I²C bus with dynamic humidity-adjusted risk classification (Safe / Stale / Danger).
+                </p>
+              </div>
+
+              <!-- Bullet Points from CV -->
+              <ul class="space-y-2.5 text-xs text-slate-300">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-cyan-400 mt-0.5"></i>
+                  <span><strong>Multi-Sensor Fusion:</strong> Real-time indoor air quality monitoring via CO₂, temp/humidity, ambient light & RTC over shared I²C bus.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-cyan-400 mt-0.5"></i>
+                  <span><strong>Dynamic Trend-Slope Logic:</strong> 3-tier risk classification with RGB LED, OLED display metrics, and audible buzzer alerts.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-cyan-400 mt-0.5"></i>
+                  <span><strong>Blynk Telemetry & Proteus:</strong> Remote cloud dashboard and full system simulation prior to PCB fabrication.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-cyan-400 mt-0.5"></i>
+                  <span><strong>Standards Grounding:</strong> Literature & patent review (US5394934A, US7302313B2, ASHRAE 62.1-2022).</span>
+                </li>
+              </ul>
+
+              <!-- Tech Badges -->
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">ESP8266</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Embedded C</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">SCD40 (CO₂)</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">I²C Bus</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Blynk IoT</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Proteus Suite</span>
+              </div>
+            </div>
+
+            <!-- Card Bottom CTA -->
+            <div class="p-6 bg-slate-900/60 border-t border-slate-800/80 flex items-center justify-between">
+              <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                <i class="fa-solid fa-microchip text-cyan-400"></i> Edge Logic & Hardware
+              </span>
+              <button data-project="pathogen" class="open-modal-btn px-4 py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-semibold flex items-center gap-2 transition-all">
+                <span>View Architecture</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: Wimbledon Championship Analytics -->
+          <div class="project-card glass-panel rounded-2xl overflow-hidden flex flex-col justify-between" data-category="analytics">
+            <div class="p-6 sm:p-8 space-y-6">
+              
+              <!-- Card Header -->
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
+                  Data Visualization & Analytics
+                </span>
+                <span class="text-xs font-mono text-slate-400">2026</span>
+              </div>
+
+              <!-- Title & Synopsis -->
+              <div>
+                <h3 class="text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+                  Wimbledon Championship Analytics
+                </h3>
+                <p class="text-xs text-indigo-300 font-mono mt-1">
+                  Team project (with Jashwanth) — Final Project Presentation, LPU
+                </p>
+                <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+                  Engineered an interactive Tableau "Command Center" dashboard analyzing 253 historical Wimbledon finals (1877–present) across 119 distinct champions and 15 nations with real-time cross-filtering.
+                </p>
+              </div>
+
+              <!-- Bullet Points from CV -->
+              <ul class="space-y-2.5 text-xs text-slate-300">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-indigo-400 mt-0.5"></i>
+                  <span><strong>Command Center Dashboard:</strong> Executive KPI cards, geographic distribution map, and champion ranking bar charts.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-indigo-400 mt-0.5"></i>
+                  <span><strong>Era Segmentation:</strong> In-depth match duration trend analysis comparing Pre-Open vs. Open Era statistics.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-indigo-400 mt-0.5"></i>
+                  <span><strong>Dynamic Cross-Filtering:</strong> Selecting a nation on the map automatically recalculates ranking & trendlines in real-time.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-indigo-400 mt-0.5"></i>
+                  <span><strong>Data Cleaning & Pipeline:</strong> Structured and cleaned high-dimensional historical match & athlete metrics dataset.</span>
+                </li>
+              </ul>
+
+              <!-- Tech Badges -->
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Tableau</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Data Visualization</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Analytics</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">ETL</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Python</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">SQL</span>
+              </div>
+            </div>
+
+            <!-- Card Bottom CTA -->
+            <div class="p-6 bg-slate-900/60 border-t border-slate-800/80 flex items-center justify-between">
+              <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-line text-indigo-400"></i> Sports Analytics & KPIs
+              </span>
+              <button data-project="wimbledon" class="open-modal-btn px-4 py-2 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-xs font-semibold flex items-center gap-2 transition-all">
+                <span>View Dashboard Case</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CERTIFICATIONS & ACCREDITATIONS
+         ========================================================================== -->
+    <section id="certifications" class="py-24 px-4 sm:px-6 lg:px-8 bg-slate-950/50">
+      <div class="max-w-7xl mx-auto space-y-16">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4">
+          <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-wider">
+            <span class="w-8 h-px bg-cyan-400"></span>
+            Credentials
+            <span class="w-8 h-px bg-cyan-400"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+            Certifications & Industry Internships
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Formal verifications and technical skill paths completed across Big Data, Machine Learning, and Web Technologies.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Cert 1: IBM SkillsBuild Big Data -->
+          <div class="glass-panel rounded-2xl p-6 relative overflow-hidden group">
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                <i class="fa-solid fa-award text-2xl"></i>
+              </div>
+              <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/30">
+                Jul 2026
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">
+              IBM SkillsBuild Big Data & Business Management Internship (6-week)
+            </h3>
+            <p class="text-xs text-slate-400 mt-1 font-medium">
+              BharatCares, in association with AICTE & IBM SkillsBuild
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="font-mono text-slate-400">Certificate ID: <strong class="text-indigo-300">BHIBMAC20326</strong></span>
+              <span class="text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Verified</span>
+            </div>
+          </div>
+
+          <!-- Cert 2: Codecademy ML -->
+          <div class="glass-panel rounded-2xl p-6 relative overflow-hidden group">
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                <i class="fa-solid fa-brain text-2xl"></i>
+              </div>
+              <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/30">
+                Aug 2026
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-purple-400 transition-colors">
+              Build a Machine Learning Model Skill Path
+            </h3>
+            <p class="text-xs text-slate-400 mt-1 font-medium">
+              Codecademy
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="font-mono text-slate-400">Curriculum: <span class="text-purple-300">Supervised/Unsupervised ML</span></span>
+              <span class="text-cyan-400 flex items-center gap-1 font-semibold">Verify Skill Path</span>
+            </div>
+          </div>
+
+          <!-- Cert 3: upGrad Web Scraping -->
+          <div class="glass-panel rounded-2xl p-6 relative overflow-hidden group">
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <i class="fa-solid fa-spider text-2xl"></i>
+              </div>
+              <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30">
+                May 2026
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
+              Mastering Data Scraping from Web to Insights (Workshop)
+            </h3>
+            <p class="text-xs text-slate-400 mt-1 font-medium">
+              upGrad
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="font-mono text-slate-400">Focus: <span class="text-emerald-300">Automated Data Harvesting</span></span>
+              <span class="text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Completed</span>
+            </div>
+          </div>
+
+          <!-- Cert 4: Codecademy HTML -->
+          <div class="glass-panel rounded-2xl p-6 relative overflow-hidden group">
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400">
+                <i class="fa-brands fa-html5 text-2xl"></i>
+              </div>
+              <span class="text-xs font-mono text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/30">
+                Sep 2025
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-orange-400 transition-colors">
+              Learn HTML Course
+            </h3>
+            <p class="text-xs text-slate-400 mt-1 font-medium">
+              Codecademy
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="font-mono text-slate-400">Foundations: <span class="text-orange-300">Semantic Web & DOM</span></span>
+              <span class="text-cyan-400 flex items-center gap-1 font-semibold">Verify Credential</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         EDUCATION TIMELINE
+         ========================================================================== -->
+    <section id="education" class="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div class="space-y-16">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4">
+          <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-wider">
+            <span class="w-8 h-px bg-cyan-400"></span>
+            Academic Background
+            <span class="w-8 h-px bg-cyan-400"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+            Education Journey
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Academic institutions and foundation in science and computer engineering.
+          </p>
+        </div>
+
+        <!-- Timeline Container -->
+        <div class="relative space-y-10 before:absolute before:inset-0 before:left-5 md:before:left-1/2 before:w-0.5 before:-ml-px before:bg-gradient-to-b before:from-cyan-500 before:via-indigo-500 before:to-purple-500">
+          
+          <!-- Timeline Item 1: LPU -->
+          <div class="relative flex flex-col md:flex-row items-start group">
+            <div class="flex items-center md:w-1/2 md:justify-end md:pr-10 pl-12 md:pl-0 w-full">
+              <div class="glass-panel p-6 rounded-2xl w-full text-left md:text-right space-y-2 border-l-4 md:border-l border-cyan-500 md:border-r-4 md:border-r-cyan-500">
+                <span class="px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                  Aug 2025 – Present
+                </span>
+                <h3 class="text-xl font-bold text-white">Lovely Professional University</h3>
+                <p class="text-sm font-semibold text-cyan-300">Bachelor of Technology (B.Tech) in Computer Science and Engineering</p>
+                <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i> Phagwara, Punjab</p>
+              </div>
+            </div>
+
+            <!-- Node Pin -->
+            <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-6 w-8 h-8 rounded-full bg-slate-950 border-2 border-cyan-400 flex items-center justify-center text-cyan-400 shadow-lg shadow-cyan-500/30 z-10">
+              <i class="fa-solid fa-graduation-cap text-xs"></i>
+            </div>
+
+            <div class="hidden md:block md:w-1/2 md:pl-10"></div>
+          </div>
+
+          <!-- Timeline Item 2: Sri Chaitanya Junior Kalashala -->
+          <div class="relative flex flex-col md:flex-row items-start group">
+            <div class="hidden md:block md:w-1/2 md:pr-10"></div>
+
+            <!-- Node Pin -->
+            <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-6 w-8 h-8 rounded-full bg-slate-950 border-2 border-indigo-400 flex items-center justify-center text-indigo-400 shadow-lg shadow-indigo-500/30 z-10">
+              <i class="fa-solid fa-school text-xs"></i>
+            </div>
+
+            <div class="flex items-center md:w-1/2 md:pl-10 pl-12 w-full">
+              <div class="glass-panel p-6 rounded-2xl w-full text-left space-y-2 border-l-4 border-indigo-500">
+                <span class="px-2.5 py-0.5 text-xs font-mono rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
+                  2023 – 2025
+                </span>
+                <h3 class="text-xl font-bold text-white">Sri Chaitanya Junior Kalashala</h3>
+                <p class="text-sm font-semibold text-indigo-300">Intermediate with Science</p>
+                <div class="flex items-center gap-4 text-xs text-slate-400 pt-1">
+                  <span><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i> Andhra Pradesh</span>
+                  <span class="text-emerald-400 font-mono font-semibold"><i class="fa-solid fa-percent mr-1"></i> Score: 77.7%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3: Sri Chaitanya Techno School -->
+          <div class="relative flex flex-col md:flex-row items-start group">
+            <div class="flex items-center md:w-1/2 md:justify-end md:pr-10 pl-12 md:pl-0 w-full">
+              <div class="glass-panel p-6 rounded-2xl w-full text-left md:text-right space-y-2 border-l-4 md:border-l border-purple-500 md:border-r-4 md:border-r-purple-500">
+                <span class="px-2.5 py-0.5 text-xs font-mono rounded bg-purple-500/10 text-purple-400 border border-purple-500/30">
+                  2022 – 2023
+                </span>
+                <h3 class="text-xl font-bold text-white">Sri Chaitanya Techno School</h3>
+                <p class="text-sm font-semibold text-purple-300">10th Grade (Secondary School Certificate) with Science</p>
+                <div class="flex items-center justify-start md:justify-end gap-4 text-xs text-slate-400 pt-1">
+                  <span><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i> Andhra Pradesh</span>
+                  <span class="text-cyan-400 font-mono font-semibold"><i class="fa-solid fa-star mr-1"></i> CGPA: 8.3 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Node Pin -->
+            <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-6 w-8 h-8 rounded-full bg-slate-950 border-2 border-purple-400 flex items-center justify-center text-purple-400 shadow-lg shadow-purple-500/30 z-10">
+              <i class="fa-solid fa-book-bookmark text-xs"></i>
+            </div>
+
+            <div class="hidden md:block md:w-1/2 md:pl-10"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CURRICULUM VITAE (CV) EMBEDDED SECTION
+         ========================================================================== -->
+    <section id="cv" class="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-10">
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-wider">
+          <span class="w-8 h-px bg-cyan-400"></span>
+          Resume Document
+          <span class="w-8 h-px bg-cyan-400"></span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          Curriculum Vitae
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Complete academic and professional profile formatted for review and export.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="cv.html" target="_blank" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 flex items-center gap-2 transition-all">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>Open Standalone CV Page</span>
+          </a>
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-2 transition-all">
+            <i class="fa-solid fa-print"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Embedded White Paper Resume Container -->
+      <div class="bg-white text-slate-900 rounded-2xl p-6 sm:p-12 shadow-2xl space-y-6">
+        
+        <!-- Header -->
+        <div class="border-b border-slate-300 pb-4 text-center">
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-1">
+            Tirumalanadhuni Naga Satya Avinash
+          </h3>
+          <p class="text-xs text-slate-600 font-medium mb-3">Hyderabad, Telangana</p>
+          
+          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-700">
+            <span class="flex items-center gap-1.5 font-mono">
+              <i class="fa-solid fa-phone text-slate-500 text-[11px]"></i> +91 7842368585
+            </span>
+            <span>•</span>
+            <a href="mailto:avinashtirumalanadhuni@gmail.com" class="text-blue-700 hover:underline flex items-center gap-1.5 font-mono">
+              <i class="fa-regular fa-envelope text-slate-500 text-[11px]"></i> avinashtirumalanadhuni@gmail.com
+            </a>
+            <span>•</span>
+            <a href="https://www.linkedin.com/in/avinash-tirumalanadhuni-2a2551379" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline flex items-center gap-1.5 font-mono">
+              <i class="fa-brands fa-linkedin text-slate-500 text-[11px]"></i> LinkedIn
+            </a>
+            <span>•</span>
+            <a href="https://github.com/avinashtirumalanadhuni" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline flex items-center gap-1.5 font-mono">
+              <i class="fa-brands fa-github text-slate-500 text-[11px]"></i> GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Section: Projects -->
+        <div class="space-y-4">
+          <h4 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 border-b-2 border-slate-800 pb-1">
+            Projects
+          </h4>
+
+          <!-- Project 1 -->
+          <div class="space-y-1 text-xs">
+            <div class="flex flex-wrap items-center justify-between font-bold text-slate-900">
+              <span class="text-[13px]">Pathogen Detection and Correction System <span class="font-normal text-slate-600">| ESP8266, Embedded C, Sensor Fusion</span></span>
+              <span class="text-slate-600 font-medium">Aug 2026</span>
+            </div>
+            <p class="text-[11px] text-slate-600 italic">
+              Team project — ECE-279 Project Synopsis, Dept. of Data Science & Machine Learning, LPU
+            </p>
+            <ul class="list-disc list-outside pl-4 space-y-1 text-slate-700 leading-relaxed pt-0.5">
+              <li>Designed and simulated a battery-operated ESP8266 NodeMCU device integrating CO₂ (SCD40), temperature/humidity (DHT11), ambient light (BH1750), and RTC (PCF8563) sensors on a shared I²C bus for real-time indoor air quality monitoring.</li>
+              <li>Implemented dynamic, humidity-adjusted CO₂ threshold logic and real-time trend-slope analysis for three-tier risk classification (Safe/Stale/Danger), with visual (RGB LED, OLED) and audible (buzzer) alerts.</li>
+              <li>Built a Blynk virtual-pin mapping for remote IoT dashboard monitoring and calibration triggering, and validated the full system architecture via Proteus Design Suite simulation prior to PCB fabrication.</li>
+              <li>Conducted a literature and patent review (US5394934A, US7302313B2, ASHRAE 62.1-2022) to identify research gaps and position the project's edge-computed risk-logic contribution.</li>
+            </ul>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="space-y-1 text-xs pt-2">
+            <div class="flex flex-wrap items-center justify-between font-bold text-slate-900">
+              <span class="text-[13px]">Wimbledon Championship Analytics <span class="font-normal text-slate-600">| Tableau, Data Visualization, Analytics</span></span>
+              <span class="text-slate-600 font-medium">2026</span>
+            </div>
+            <p class="text-[11px] text-slate-600 italic">
+              Team project (with Jashwanth) — Final Project Presentation, Lovely Professional University
+            </p>
+            <ul class="list-disc list-outside pl-4 space-y-1 text-slate-700 leading-relaxed pt-0.5">
+              <li>Built an interactive Tableau “Command Center” dashboard analyzing 253 historical Wimbledon finals (1877–present) spanning 119 distinct champions and 15 nations.</li>
+              <li>Designed executive KPI cards, a geographic distribution map, a champions-ranking bar chart, and a match-duration trend line segmented by era (Pre-Open vs. Open).</li>
+              <li>Implemented dynamic cross-filtering so selecting a nation on the map updates the champions ranking and duration trend views in real time.</li>
+              <li>Structured and cleaned the historical match-level dataset (athlete metrics, match statistics) to power the analytics engine.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Section: Certifications -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 border-b-2 border-slate-800 pb-1">
+            Certifications
+          </h4>
+          <ul class="space-y-2 text-xs text-slate-800">
+            <li class="flex flex-wrap items-start justify-between">
+              <div>
+                <strong class="font-bold text-slate-900">IBM SkillsBuild Big Data & Business Management Internship (6-week)</strong>
+                <p class="text-[11px] text-slate-600">BharatCares, in association with AICTE & IBM SkillsBuild — Certificate ID: <span class="font-mono text-slate-800 font-semibold">BHIBMAC20326</span></p>
+              </div>
+              <span class="text-slate-600 font-medium">Jul 2026</span>
+            </li>
+            <li class="flex flex-wrap items-start justify-between">
+              <div>
+                <strong class="font-bold text-slate-900">Build a Machine Learning Model Skill Path</strong>
+                <p class="text-[11px] text-slate-600">Codecademy</p>
+              </div>
+              <span class="text-slate-600 font-medium">Aug 2026</span>
+            </li>
+            <li class="flex flex-wrap items-start justify-between">
+              <div>
+                <strong class="font-bold text-slate-900">Learn HTML Course</strong>
+                <p class="text-[11px] text-slate-600">Codecademy</p>
+              </div>
+              <span class="text-slate-600 font-medium">Sep 2025</span>
+            </li>
+            <li class="flex flex-wrap items-start justify-between">
+              <div>
+                <strong class="font-bold text-slate-900">Mastering Data Scraping from Web to Insights (Workshop)</strong>
+                <p class="text-[11px] text-slate-600">upGrad</p>
+              </div>
+              <span class="text-slate-600 font-medium">May 2026</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Section: Technical Skills -->
+        <div class="space-y-2">
+          <h4 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 border-b-2 border-slate-800 pb-1">
+            Technical Skills
+          </h4>
+          <div class="text-xs space-y-1 text-slate-800">
+            <p><strong class="font-bold text-slate-900">Languages:</strong> Python, C, SQL, HTML, CSS, JavaScript</p>
+            <p><strong class="font-bold text-slate-900">Tools/Platforms:</strong> MongoDB, Tableau, ETL, Informatica Developer for Data Quality (IDQ), MS SQL Server</p>
+            <p><strong class="font-bold text-slate-900">Soft Skills:</strong> Problem-Solving, Team Player, Adaptability</p>
+            <p><strong class="font-bold text-slate-900">Online Profiles:</strong> LeetCode, HackerRank, HackerEarth, Stack Overflow, GeeksforGeeks</p>
+          </div>
+        </div>
+
+        <!-- Section: Education -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 border-b-2 border-slate-800 pb-1">
+            Education
+          </h4>
+          <div class="space-y-2 text-xs">
+            <div class="flex flex-wrap items-start justify-between">
+              <div>
+                <strong class="font-bold text-slate-900 text-[13px]">Lovely Professional University</strong>
+                <p class="text-[11px] text-slate-600">Computer Science and Engineering — Phagwara, Punjab</p>
+              </div>
+              <span class="text-slate-600 font-medium">Aug 2025 – Present</span>
+            </div>
+            <div class="flex flex-wrap items-start justify-between">
+              <div>
+                <strong class="font-bold text-slate-900 text-[13px]">Sri Chaitanya Junior Kalashala</strong>
+                <p class="text-[11px] text-slate-600">Intermediate with Science — Percentage: <strong class="text-slate-900 font-semibold">77.7%</strong> — Andhra Pradesh</p>
+              </div>
+              <span class="text-slate-600 font-medium">2023 – 2025</span>
+            </div>
+            <div class="flex flex-wrap items-start justify-between">
+              <div>
+                <strong class="font-bold text-slate-900 text-[13px]">Sri Chaitanya Techno School</strong>
+                <p class="text-[11px] text-slate-600">10th with Science — CGPA: <strong class="text-slate-900 font-semibold">8.3</strong> — Andhra Pradesh</p>
+              </div>
+              <span class="text-slate-600 font-medium">2022 – 2023</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ONLINE CODING PROFILES HUB
+         ========================================================================== -->
+    <section id="profiles" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950/60 border-t border-slate-800/80">
+      <div class="max-w-6xl mx-auto space-y-12">
+        
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Online Problem-Solving & Coding Profiles
+          </h2>
+          <p class="text-slate-400 text-xs sm:text-sm">
+            Active presence across competitive programming and developer communities.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          
+          <a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer" class="glass-panel p-5 rounded-xl text-center group hover:scale-105 transition-all">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl group-hover:bg-amber-500/20">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm">LeetCode</h4>
+            <p class="text-[11px] text-slate-400 mt-1">Algorithms & DS</p>
+          </a>
+
+          <a href="https://www.hackerrank.com/" target="_blank" rel="noopener noreferrer" class="glass-panel p-5 rounded-xl text-center group hover:scale-105 transition-all">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl group-hover:bg-emerald-500/20">
+              <i class="fa-brands fa-hackerrank"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm">HackerRank</h4>
+            <p class="text-[11px] text-slate-400 mt-1">Problem Solving</p>
+          </a>
+
+          <a href="https://www.hackerearth.com/" target="_blank" rel="noopener noreferrer" class="glass-panel p-5 rounded-xl text-center group hover:scale-105 transition-all">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl group-hover:bg-blue-500/20">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm">HackerEarth</h4>
+            <p class="text-[11px] text-slate-400 mt-1">Competitions</p>
+          </a>
+
+          <a href="https://stackoverflow.com/" target="_blank" rel="noopener noreferrer" class="glass-panel p-5 rounded-xl text-center group hover:scale-105 transition-all">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 text-xl group-hover:bg-orange-500/20">
+              <i class="fa-brands fa-stack-overflow"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm">Stack Overflow</h4>
+            <p class="text-[11px] text-slate-400 mt-1">Q&A & Community</p>
+          </a>
+
+          <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener noreferrer" class="glass-panel p-5 rounded-xl text-center group hover:scale-105 transition-all col-span-2 sm:col-span-1">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-lg bg-green-500/10 border border-green-500/30 flex items-center justify-center text-green-400 text-xl group-hover:bg-green-500/20">
+              <i class="fa-solid fa-terminal"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm">GeeksforGeeks</h4>
+            <p class="text-[11px] text-slate-400 mt-1">Core CSE Concepts</p>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CONTACT & GET IN TOUCH
+         ========================================================================== -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Left Contact Info -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-wider">
+            <span class="w-8 h-px bg-cyan-400"></span>
+            Get In Touch
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            Let's Build Something <span class="gradient-text">Extraordinary</span>
+          </h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            I am currently open to internships, IoT/Data Science project partnerships, and engineering opportunities. Reach out via email, phone, or send a direct message below!
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <!-- Direct Email Box -->
+            <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                  <i class="fa-regular fa-envelope"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-400">Direct Email</p>
+                  <p class="text-sm font-semibold text-white font-mono">avinashtirumalanadhuni@gmail.com</p>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('avinashtirumalanadhuni@gmail.com', 'Email copied!')" title="Copy Email" class="p-2 text-slate-400 hover:text-cyan-400 transition-colors">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+
+            <!-- Direct Phone Box -->
+            <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-400">Direct Phone</p>
+                  <p class="text-sm font-semibold text-white font-mono">+91 7842368585</p>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('+917842368585', 'Phone copied!')" title="Copy Phone Number" class="p-2 text-slate-400 hover:text-indigo-400 transition-colors">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+
+            <!-- Location Box -->
+            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+              <div class="w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Location Base</p>
+                <p class="text-sm font-semibold text-white">Hyderabad, Telangana, India</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7">
+          <div class="glass-panel p-6 sm:p-8 rounded-2xl relative">
+            <h3 class="text-xl font-bold text-white mb-2">Send a Message</h3>
+            <p class="text-xs text-slate-400 mb-6">Fill in the details below to generate a prefilled message directly to my inbox.</p>
+
+            <form id="contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="form-name" class="block text-xs font-mono text-slate-300 mb-1.5">Your Name *</label>
+                  <input type="text" id="form-name" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-lg bg-slate-900/90 border border-slate-800 focus:border-cyan-500 focus:outline-none text-sm text-white placeholder-slate-500" />
+                </div>
+                <div>
+                  <label for="form-email" class="block text-xs font-mono text-slate-300 mb-1.5">Your Email *</label>
+                  <input type="email" id="form-email" required placeholder="jane@example.com" class="w-full px-4 py-3 rounded-lg bg-slate-900/90 border border-slate-800 focus:border-cyan-500 focus:outline-none text-sm text-white placeholder-slate-500" />
+                </div>
+              </div>
+
+              <div>
+                <label for="form-subject" class="block text-xs font-mono text-slate-300 mb-1.5">Subject</label>
+                <input type="text" id="form-subject" placeholder="Internship Opportunity / Project Collaboration" class="w-full px-4 py-3 rounded-lg bg-slate-900/90 border border-slate-800 focus:border-cyan-500 focus:outline-none text-sm text-white placeholder-slate-500" />
+              </div>
+
+              <div>
+                <label for="form-message" class="block text-xs font-mono text-slate-300 mb-1.5">Your Message *</label>
+                <textarea id="form-message" required rows="4" placeholder="Hi Avinash, I came across your portfolio and would like to discuss..." class="w-full px-4 py-3 rounded-lg bg-slate-900/90 border border-slate-800 focus:border-cyan-500 focus:outline-none text-sm text-white placeholder-slate-500 resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2">
+                <i class="fa-regular fa-paper-plane text-xs"></i>
+                <span>Send Message</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       PROJECT DEEP-DIVE MODAL
+       ========================================================================== -->
+  <div id="project-modal" class="modal-backdrop">
+    <div class="modal-box p-6 sm:p-8 relative">
+      <button id="modal-close" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all z-20" aria-label="Close modal">
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+      <div id="modal-body">
+        <!-- Injected dynamically by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       CURRICULUM VITAE (CV) VIEWER MODAL
+       ========================================================================== -->
+  <div id="cv-modal" class="modal-backdrop">
+    <div class="cv-modal-box p-4 sm:p-8 relative">
+      
+      <!-- Top Action Toolbar (Hidden during print) -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-6">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+            <i class="fa-solid fa-file-lines"></i>
+          </span>
+          <div>
+            <h3 class="font-bold text-white text-base">Curriculum Vitae</h3>
+            <p class="text-[11px] text-slate-400 font-mono">Tirumalanadhuni Naga Satya Avinash</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="cv.html" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-xs font-semibold flex items-center gap-1.5 transition-all" title="Open CV as standalone page">
+            <i class="fa-solid fa-up-right-from-square text-xs"></i>
+            <span>Full Page</span>
+          </a>
+          <button onclick="printCV()" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-semibold flex items-center gap-1.5 transition-all">
+            <i class="fa-solid fa-print text-xs"></i>
+            <span>Print / Save PDF</span>
+          </button>
+          <button onclick="copyToClipboard('avinashtirumalanadhuni@gmail.com', 'Email copied to clipboard!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-all">
+            <i class="fa-regular fa-copy text-xs"></i>
+            <span>Copy Contact</span>
+          </button>
+          <button id="cv-modal-close" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all ml-1" aria-label="Close CV modal">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Resume Paper Area -->
+      <div id="cv-printable-area" class="cv-paper space-y-6 text-slate-200">
+        
+        <!-- CV Header -->
+        <div class="border-b border-slate-700/80 pb-5 text-center sm:text-left">
+          <h1 class="cv-header-title text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Tirumalanadhuni Naga Satya Avinash
+          </h1>
+          <p class="text-xs sm:text-sm text-cyan-400 font-medium mt-1">Hyderabad, Telangana</p>
+          
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-y-1.5 gap-x-4 text-xs text-slate-300 mt-3 font-mono">
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-phone text-indigo-400 text-[11px]"></i> +91 7842368585
+            </span>
+            <a href="mailto:avinashtirumalanadhuni@gmail.com" class="cv-link flex items-center gap-1.5 text-cyan-300 hover:underline">
+              <i class="fa-regular fa-envelope text-cyan-400 text-[11px]"></i> avinashtirumalanadhuni@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/avinash-tirumalanadhuni-2a2551379" target="_blank" rel="noopener noreferrer" class="cv-link flex items-center gap-1.5 text-blue-400 hover:underline">
+              <i class="fa-brands fa-linkedin text-[11px]"></i> linkedin.com/in/avinash-tirumalanadhuni-2a2551379
+            </a>
+            <a href="https://github.com/avinashtirumalanadhuni" target="_blank" rel="noopener noreferrer" class="cv-link flex items-center gap-1.5 text-purple-400 hover:underline">
+              <i class="fa-brands fa-github text-[11px]"></i> github.com/avinashtirumalanadhuni
+            </a>
+          </div>
+        </div>
+
+        <!-- Section: Projects -->
+        <div class="space-y-4">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-cyan-400 border-b border-slate-800 pb-1 flex items-center gap-2">
+            <span>Projects</span>
+          </h2>
+
+          <!-- Project 1 -->
+          <div class="space-y-1.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between font-semibold">
+              <span class="text-sm text-white">Pathogen Detection and Correction System</span>
+              <span class="text-slate-400 font-mono">Aug 2026</span>
+            </div>
+            <p class="text-[11px] text-cyan-300 italic">
+              ESP8266, IoT, Embedded C, Sensor Fusion | Team project — ECE-279 Project Synopsis, Dept. of Data Science & Machine Learning, LPU
+            </p>
+            <ul class="list-disc list-outside pl-4 space-y-1 text-slate-300 leading-relaxed">
+              <li>Designed and simulated a battery-operated ESP8266 NodeMCU device integrating CO₂ (SCD40), temperature/humidity (DHT11), ambient light (BH1750), and RTC (PCF8563) sensors on a shared I²C bus for real-time indoor air quality monitoring.</li>
+              <li>Implemented dynamic, humidity-adjusted CO₂ threshold logic and real-time trend-slope analysis for three-tier risk classification (Safe/Stale/Danger), with visual (RGB LED, OLED) and audible (buzzer) alerts.</li>
+              <li>Built a Blynk virtual-pin mapping for remote IoT dashboard monitoring and calibration triggering, and validated the full system architecture via Proteus Design Suite simulation prior to PCB fabrication.</li>
+              <li>Conducted a literature and patent review (US5394934A, US7302313B2, ASHRAE 62.1-2022) to identify research gaps and position the project's edge-computed risk-logic contribution.</li>
+            </ul>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="space-y-1.5 text-xs pt-2">
+            <div class="flex flex-wrap items-center justify-between font-semibold">
+              <span class="text-sm text-white">Wimbledon Championship Analytics</span>
+              <span class="text-slate-400 font-mono">2026</span>
+            </div>
+            <p class="text-[11px] text-indigo-300 italic">
+              Tableau, Data Visualization, Analytics | Team project (with Jashwanth) — Final Project Presentation, Lovely Professional University
+            </p>
+            <ul class="list-disc list-outside pl-4 space-y-1 text-slate-300 leading-relaxed">
+              <li>Built an interactive Tableau “Command Center” dashboard analyzing 253 historical Wimbledon finals (1877–present) spanning 119 distinct champions and 15 nations.</li>
+              <li>Designed executive KPI cards, a geographic distribution map, a champions-ranking bar chart, and a match-duration trend line segmented by era (Pre-Open vs. Open).</li>
+              <li>Implemented dynamic cross-filtering so selecting a nation on the map updates the champions ranking and duration trend views in real time.</li>
+              <li>Structured and cleaned the historical match-level dataset (athlete metrics, match statistics) to power the analytics engine.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Section: Certifications -->
+        <div class="space-y-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-cyan-400 border-b border-slate-800 pb-1">
+            Certifications
+          </h2>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li class="flex flex-wrap items-center justify-between">
+              <div>
+                <strong class="text-white">IBM SkillsBuild Big Data & Business Management Internship (6-week)</strong>
+                <p class="text-[11px] text-slate-400">BharatCares, in association with AICTE & IBM SkillsBuild — Certificate ID: <span class="font-mono text-cyan-300">BHIBMAC20326</span></p>
+              </div>
+              <span class="text-slate-400 font-mono text-[11px]">Jul 2026</span>
+            </li>
+            <li class="flex flex-wrap items-center justify-between">
+              <div>
+                <strong class="text-white">Build a Machine Learning Model Skill Path</strong>
+                <p class="text-[11px] text-slate-400">Codecademy</p>
+              </div>
+              <span class="text-slate-400 font-mono text-[11px]">Aug 2026</span>
+            </li>
+            <li class="flex flex-wrap items-center justify-between">
+              <div>
+                <strong class="text-white">Learn HTML Course</strong>
+                <p class="text-[11px] text-slate-400">Codecademy</p>
+              </div>
+              <span class="text-slate-400 font-mono text-[11px]">Sep 2025</span>
+            </li>
+            <li class="flex flex-wrap items-center justify-between">
+              <div>
+                <strong class="text-white">Mastering Data Scraping from Web to Insights (Workshop)</strong>
+                <p class="text-[11px] text-slate-400">upGrad</p>
+              </div>
+              <span class="text-slate-400 font-mono text-[11px]">May 2026</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Section: Technical Skills -->
+        <div class="space-y-2.5">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-cyan-400 border-b border-slate-800 pb-1">
+            Technical Skills
+          </h2>
+          <div class="text-xs space-y-1.5 text-slate-300">
+            <p><strong class="text-white font-mono">Languages:</strong> Python, C, SQL, HTML, CSS, JavaScript</p>
+            <p><strong class="text-white font-mono">Tools/Platforms:</strong> MongoDB, Tableau, ETL, Informatica Developer for Data Quality (IDQ), MS SQL Server</p>
+            <p><strong class="text-white font-mono">Soft Skills:</strong> Problem-Solving, Team Player, Adaptability</p>
+            <p><strong class="text-white font-mono">Online Profiles:</strong> LeetCode, HackerRank, HackerEarth, Stack Overflow, GeeksforGeeks</p>
+          </div>
+        </div>
+
+        <!-- Section: Education -->
+        <div class="space-y-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-cyan-400 border-b border-slate-800 pb-1">
+            Education
+          </h2>
+          <div class="space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between">
+              <div>
+                <strong class="text-white">Lovely Professional University</strong>
+                <p class="text-[11px] text-slate-400">Computer Science and Engineering — Phagwara, Punjab</p>
+              </div>
+              <span class="text-slate-400 font-mono text-[11px]">Aug 2025 – Present</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between">
+              <div>
+                <strong class="text-white">Sri Chaitanya Junior Kalashala</strong>
+                <p class="text-[11px] text-slate-400">Intermediate with Science — Percentage: <span class="text-emerald-400 font-semibold">77.7%</span> — Andhra Pradesh</p>
+              </div>
+              <span class="text-slate-400 font-mono text-[11px]">2023 – 2025</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between">
+              <div>
+                <strong class="text-white">Sri Chaitanya Techno School</strong>
+                <p class="text-[11px] text-slate-400">10th with Science — CGPA: <span class="text-cyan-400 font-semibold">8.3</span> — Andhra Pradesh</p>
+              </div>
+              <span class="text-slate-400 font-mono text-[11px]">2022 – 2023</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="py-10 border-t border-slate-800/80 bg-slate-950 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-mono text-cyan-400 font-bold">Avinash T.</span>
+        <span>© 2026. Built with precision for IoT, ML & Data Engineering.</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/avinashtirumalanadhuni" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/avinash-tirumalanadhuni-2a2551379" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">LinkedIn</a>
+        <a href="#hero" class="hover:text-white transition-colors flex items-center gap-1">
+          <span>Back to Top</span>
+          <i class="fa-solid fa-arrow-up text-[10px]"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

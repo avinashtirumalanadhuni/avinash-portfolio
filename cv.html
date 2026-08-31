@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curriculum Vitae — Tirumalanadhuni Naga Satya Avinash</title>
+  <meta name="description" content="Curriculum Vitae of Tirumalanadhuni Naga Satya Avinash — Computer Science & Engineering Undergraduate" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0f19;
+      color: #1e293b;
+    }
+    .resume-sheet {
+      background: #ffffff;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      width: 100%;
+      max-width: 850px;
+      min-height: 1050px;
+      margin: 0 auto;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .resume-sheet {
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      a {
+        text-decoration: none !important;
+        color: #111827 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-8 px-4 sm:px-6">
+
+  <!-- Top Action Toolbar (Hidden in Print) -->
+  <div class="no-print max-w-[850px] mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl backdrop-blur-md">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Back to Portfolio</span>
+      </a>
+      <span class="text-xs text-slate-400 font-mono hidden sm:inline">|</span>
+      <span class="text-xs text-cyan-400 font-semibold hidden sm:inline">Curriculum Vitae View</span>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-print"></i>
+        <span>Print / Save as PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Resume Sheet (White Paper Design matching original CV) -->
+  <div class="resume-sheet rounded-2xl p-8 sm:p-12 text-slate-900 space-y-6">
+    
+    <!-- Header -->
+    <div class="border-b border-slate-300 pb-4 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-1">
+        Tirumalanadhuni Naga Satya Avinash
+      </h1>
+      <p class="text-xs text-slate-600 font-medium mb-3">Hyderabad, Telangana</p>
+      
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-700">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-solid fa-phone text-slate-500 text-[11px]"></i> +91 7842368585
+        </span>
+        <span>•</span>
+        <a href="mailto:avinashtirumalanadhuni@gmail.com" class="text-blue-700 hover:underline flex items-center gap-1.5">
+          <i class="fa-regular fa-envelope text-slate-500 text-[11px]"></i> avinashtirumalanadhuni@gmail.com
+        </a>
+        <span>•</span>
+        <a href="https://www.linkedin.com/in/avinash-tirumalanadhuni-2a2551379" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline flex items-center gap-1.5">
+          <i class="fa-brands fa-linkedin text-slate-500 text-[11px]"></i> linkedin.com/in/avinash-tirumalanadhuni-2a2551379
+        </a>
+        <span>•</span>
+        <a href="https://github.com/avinashtirumalanadhuni" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline flex items-center gap-1.5">
+          <i class="fa-brands fa-github text-slate-500 text-[11px]"></i> github.com/avinashtirumalanadhuni
+        </a>
+      </div>
+    </div>
+
+    <!-- Section: Projects -->
+    <div class="space-y-4">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 border-b-2 border-slate-800 pb-1">
+        Projects
+      </h2>
+
+      <!-- Project 1 -->
+      <div class="space-y-1 text-xs">
+        <div class="flex flex-wrap items-center justify-between font-bold text-slate-900">
+          <span class="text-[13px]">Pathogen Detection and Correction System <span class="font-normal text-slate-600">| ESP8266, IoT, Embedded C, Sensor Fusion</span></span>
+          <span class="text-slate-600 font-medium">Aug 2026</span>
+        </div>
+        <p class="text-[11px] text-slate-600 italic">
+          Team project — ECE-279 Project Synopsis, Dept. of Data Science & Machine Learning, LPU
+        </p>
+        <ul class="list-disc list-outside pl-4 space-y-1 text-slate-700 leading-relaxed pt-0.5">
+          <li>Designed and simulated a battery-operated ESP8266 NodeMCU device integrating CO₂ (SCD40), temperature/humidity (DHT11), ambient light (BH1750), and RTC (PCF8563) sensors on a shared I²C bus for real-time indoor air quality monitoring.</li>
+          <li>Implemented dynamic, humidity-adjusted CO₂ threshold logic and real-time trend-slope analysis for three-tier risk classification (Safe/Stale/Danger), with visual (RGB LED, OLED) and audible (buzzer) alerts.</li>
+          <li>Built a Blynk virtual-pin mapping for remote IoT dashboard monitoring and calibration triggering, and validated the full system architecture via Proteus Design Suite simulation prior to PCB fabrication.</li>
+          <li>Conducted a literature and patent review (US5394934A, US7302313B2, ASHRAE 62.1-2022) to identify research gaps and position the project's edge-computed risk-logic contribution.</li>
+        </ul>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="space-y-1 text-xs pt-2">
+        <div class="flex flex-wrap items-center justify-between font-bold text-slate-900">
+          <span class="text-[13px]">Wimbledon Championship Analytics <span class="font-normal text-slate-600">| Tableau, Data Visualization, Analytics</span></span>
+          <span class="text-slate-600 font-medium">2026</span>
+        </div>
+        <p class="text-[11px] text-slate-600 italic">
+          Team project (with Jashwanth) — Final Project Presentation, Lovely Professional University
+        </p>
+        <ul class="list-disc list-outside pl-4 space-y-1 text-slate-700 leading-relaxed pt-0.5">
+          <li>Built an interactive Tableau “Command Center” dashboard analyzing 253 historical Wimbledon finals (1877–present) spanning 119 distinct champions and 15 nations.</li>
+          <li>Designed executive KPI cards, a geographic distribution map, a champions-ranking bar chart, and a match-duration trend line segmented by era (Pre-Open vs. Open).</li>
+          <li>Implemented dynamic cross-filtering so selecting a nation on the map updates the champions ranking and duration trend views in real time.</li>
+          <li>Structured and cleaned the historical match-level dataset (athlete metrics, match statistics) to power the analytics engine.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section: Certifications -->
+    <div class="space-y-3">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 border-b-2 border-slate-800 pb-1">
+        Certifications
+      </h2>
+      <ul class="space-y-2 text-xs text-slate-800">
+        <li class="flex flex-wrap items-start justify-between">
+          <div>
+            <strong class="font-bold text-slate-900">IBM SkillsBuild Big Data & Business Management Internship (6-week)</strong>
+            <p class="text-[11px] text-slate-600">BharatCares, in association with AICTE & IBM SkillsBuild — Certificate ID: <span class="font-mono text-slate-800 font-semibold">BHIBMAC20326</span></p>
+          </div>
+          <span class="text-slate-600 font-medium">Jul 2026</span>
+        </li>
+        <li class="flex flex-wrap items-start justify-between">
+          <div>
+            <strong class="font-bold text-slate-900">Build a Machine Learning Model Skill Path</strong>
+            <p class="text-[11px] text-slate-600">Codecademy</p>
+          </div>
+          <span class="text-slate-600 font-medium">Aug 2026</span>
+        </li>
+        <li class="flex flex-wrap items-start justify-between">
+          <div>
+            <strong class="font-bold text-slate-900">Learn HTML Course</strong>
+            <p class="text-[11px] text-slate-600">Codecademy</p>
+          </div>
+          <span class="text-slate-600 font-medium">Sep 2025</span>
+        </li>
+        <li class="flex flex-wrap items-start justify-between">
+          <div>
+            <strong class="font-bold text-slate-900">Mastering Data Scraping from Web to Insights (Workshop)</strong>
+            <p class="text-[11px] text-slate-600">upGrad</p>
+          </div>
+          <span class="text-slate-600 font-medium">May 2026</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Section: Technical Skills -->
+    <div class="space-y-2">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 border-b-2 border-slate-800 pb-1">
+        Technical Skills
+      </h2>
+      <div class="text-xs space-y-1 text-slate-800">
+        <p><strong class="font-bold text-slate-900">Languages:</strong> Python, C, SQL, HTML, CSS, JavaScript</p>
+        <p><strong class="font-bold text-slate-900">Tools/Platforms:</strong> MongoDB, Tableau, ETL, Informatica Developer for Data Quality (IDQ), MS SQL Server</p>
+        <p><strong class="font-bold text-slate-900">Soft Skills:</strong> Problem-Solving, Team Player, Adaptability</p>
+        <p><strong class="font-bold text-slate-900">Online Profiles:</strong> LeetCode, HackerRank, HackerEarth, Stack Overflow, GeeksforGeeks</p>
+      </div>
+    </div>
+
+    <!-- Section: Education -->
+    <div class="space-y-3">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 border-b-2 border-slate-800 pb-1">
+        Education
+      </h2>
+      <div class="space-y-2 text-xs">
+        <div class="flex flex-wrap items-start justify-between">
+          <div>
+            <strong class="font-bold text-slate-900 text-[13px]">Lovely Professional University</strong>
+            <p class="text-[11px] text-slate-600">Computer Science and Engineering — Phagwara, Punjab</p>
+          </div>
+          <span class="text-slate-600 font-medium">Aug 2025 – Present</span>
+        </div>
+        <div class="flex flex-wrap items-start justify-between">
+          <div>
+            <strong class="font-bold text-slate-900 text-[13px]">Sri Chaitanya Junior Kalashala</strong>
+            <p class="text-[11px] text-slate-600">Intermediate with Science — Percentage: <strong class="text-slate-900 font-semibold">77.7%</strong> — Andhra Pradesh</p>
+          </div>
+          <span class="text-slate-600 font-medium">2023 – 2025</span>
+        </div>
+        <div class="flex flex-wrap items-start justify-between">
+          <div>
+            <strong class="font-bold text-slate-900 text-[13px]">Sri Chaitanya Techno School</strong>
+            <p class="text-[11px] text-slate-600">10th with Science — CGPA: <strong class="text-slate-900 font-semibold">8.3</strong> — Andhra Pradesh</p>
+          </div>
+          <span class="text-slate-600 font-medium">2022 – 2023</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

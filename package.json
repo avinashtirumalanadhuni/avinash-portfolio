@@ -1,0 +1,14 @@
+{
+  "name": "avinash-portfolio",
+  "version": "1.0.0",
+  "description": "Developer Portfolio for Tirumalanadhuni Naga Satya Avinash",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 5173",
+    "start": "python -m http.server 5173",
+    "serve": "npx serve ."
+  },
+  "keywords": ["portfolio", "iot", "machine-learning", "tableau", "esp8266"],
+  "author": "Tirumalanadhuni Naga Satya Avinash",
+  "license": "MIT"
+}
